@@ -1,0 +1,215 @@
+
+      <!DOCTYPE html>
+<html>
+<head>
+  <title>AI Chat</title>
+
+  <style>
+    body{
+      font-family:Arial;
+      background:#ffe6f0;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      margin:0;
+    }
+
+    .chat-box{
+      width:320px;
+      background:white;
+      border-radius:20px;
+      padding:15px;
+      box-shadow:0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    #chat{
+      height:300px;
+      overflow-y:auto;
+      border:1px solid #eee;
+      padding:10px;
+      border-radius:10px;
+      margin-bottom:10px;
+    }
+
+    input{
+      width:70%;
+      padding:10px;
+      border-radius:10px;
+      border:1px solid #ccc;
+    }
+
+    button{
+      width:25%;
+      padding:10px;
+      border:none;
+      border-radius:10px;
+      background:#ff4f81;
+      color:white;
+      cursor:pointer;
+    }
+
+    button:hover{
+      background:#ff2f6d;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="chat-box">
+
+  <div id="chat"></div>
+
+  <input type="text" id="msg" placeholder="Type message...">
+  <button onclick="sendMessage()">Send</button>
+
+</div>
+
+<script>
+
+function sendMessage(){
+  let input = document.getElementById("msg").value;
+  let chat = document.getElementById("chat");
+
+  if(input === "") return;
+
+  // user message
+  chat.innerHTML += "<p><b>You:</b> " + input + "</p>";
+
+  // AI reply delay
+  setTimeout(() => {
+    let reply = getAIReply(input);
+
+    chat.innerHTML += "<p><b>AI:</b> " + reply + "</p>";
+
+    chat.scrollTop = chat.scrollHeight;
+  }, 800);
+
+  document.getElementById("msg").value = "";
+}
+
+function getAIReply(msg){
+  msg = msg.toLowerCase();
+
+  if(msg.includes("hi") || msg.includes("hello")){
+    return "Hi 💖 nice to meet you!";
+  }
+  else if(msg.includes("name")){
+    return "I'm your AI match assistant 🤖";
+  }
+  else if(msg.includes("love")){
+    return "Aww 💕 that's sweet!";
+  }
+  else if(msg.includes("how are you")){
+    return "I'm good 😊 how about you?";
+  }
+  else{
+    return "I don't understand 🤖 but I'm learning...";
+  }
+}
+
+</script>
+
+</body>
+</html>
+
+<script>
+
+function sendMessage(){
+  let input = document.getElementById("msg").value;
+  let chat = document.getElementById("chat");
+
+  if(input === "") return;
+
+  chat.innerHTML += "<p><b>You:</b> " + input + "</p>";
+
+  setTimeout(() => {
+    let reply = getAIReply(input);
+    chat.innerHTML += "<p><b>AI:</b> " + reply + "</p>";
+    chat.scrollTop = chat.scrollHeight;
+  }, 800);
+
+  document.getElementById("msg").value = "";
+}
+
+function getAIReply(msg){
+  msg = msg.toLowerCase();
+
+  const replies = {
+    hi: [
+      "Hi 💖 nice to meet you!",
+      "Hello 😊 how are you?",
+      "Hey there 💕 welcome!",
+      "Hi friend 🤖 I'm here!",
+      "Hello 💫 let's chat!",
+      "Hey 😊 what's up?",
+      "Hi hi 💖 how are you feeling?"
+    ],
+
+    name: [
+      "I'm your AI match assistant 🤖",
+      "You can call me AI 💖",
+      "I'm your virtual chat friend 😊",
+      "I'm your digital assistant 💫",
+      "Just call me AI buddy 🤖",
+      "I'm here to chat with you 💖"
+    ],
+
+    love: [
+      "Aww 💕 that's so sweet!",
+      "Love is beautiful 💖",
+      "That's really romantic 💞",
+      "Awww I feel happy for you 💖",
+      "So cute 🥰",
+      "Love makes everything better 💫"
+    ],
+
+    how: [
+      "I'm good 😊 how about you?",
+      "Feeling great 💫 thanks!",
+      "I'm okay 💖 what about you?",
+      "Better now that you're here 😊",
+      "Always ready to chat 🤖"
+    ],
+
+    default: [
+      "Interesting 🤖 tell me more!",
+      "Hmm I see 💭 go on...",
+      "Wow 💫 that's cool!",
+      "I like listening to you 💖",
+      "Can you explain more?",
+      "I'm learning from you 🤖",
+      "That sounds interesting 😊",
+      "Nice 😄 keep going!",
+      "Oh really? 💭",
+      "Tell me more 💖",
+      "I understand a bit 😊",
+      "That's new to me 🤖",
+      "Cool story 💫",
+      "Go on... I'm listening 💖"
+    ]
+  };
+
+  if(msg.includes("hi") || msg.includes("hello")){
+    return random(replies.hi);
+  }
+  else if(msg.includes("name")){
+    return random(replies.name);
+  }
+  else if(msg.includes("love")){
+    return random(replies.love);
+  }
+  else if(msg.includes("how are you")){
+    return random(replies.how);
+  }
+  else{
+    return random(replies.default);
+  }
+}
+
+function random(arr){
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+</script>

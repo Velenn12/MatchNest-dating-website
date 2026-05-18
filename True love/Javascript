@@ -1,0 +1,67 @@
+let users = [
+  {name:"Daniel", age:22, interest:"movies", image:"img1.jpg"},
+  {name:"Jason", age:24, interest:"music", image:"img2.jpg"},
+  {name:"Hyun", age:27, interest:"gaming", image:"img3.jpg"}
+];
+
+// USER PROFILE
+let userProfile = {
+  age: 22,
+  interest: "movies"
+};
+
+//
+// 🤖 MATCHING SYSTEM
+//
+function getBestMatch(){
+  let bestMatch = users.filter(u =>
+    Math.abs(u.age - userProfile.age) <= 3 &&
+    u.interest === userProfile.interest
+  );
+
+  return bestMatch;
+}
+
+console.log(getBestMatch());
+
+//
+// 🛡️ SAFETY CHECK MESSAGE
+//
+function checkMessage(msg){
+  let badWords = ["scam", "money", "send nude", "hack"];
+
+  for(let word of badWords){
+    if(msg.toLowerCase().includes(word)){
+      return "⚠️ Suspicious message detected!";
+    }
+  }
+
+  return "Safe message ✅";
+}
+
+//
+// 📊 LEARNING SYSTEM
+//
+let history = JSON.parse(localStorage.getItem("history")) || [];
+
+function saveAction(action){
+  history.push(action);
+  localStorage.setItem("history", JSON.stringify(history));
+}
+
+//
+// 🕵️ PROFILE CHECKER
+//
+function checkProfile(user){
+  if(user.age < 18 || !user.image){
+    return "⚠️ Fake or suspicious profile";
+  }
+  return "OK profile";
+}
+
+//
+// 🚨 REPORT SYSTEM
+//
+function reportUser(name){
+  alert(name + " reported to admin 🚨");
+}
